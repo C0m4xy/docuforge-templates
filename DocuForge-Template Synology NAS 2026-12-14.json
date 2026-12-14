@@ -1,0 +1,312 @@
+{
+ "format": "docuforge-templates",
+ "version": 1,
+ "exported_at": 1797288255.911484,
+ "exported_by": "andimarx@proton.me",
+ "selected": [
+  "00820afb795d4e5fb39d93f2e977e4b1"
+ ],
+ "modules": [
+  {
+   "id": "00820afb795d4e5fb39d93f2e977e4b1",
+   "name": "Synology NAS",
+   "group": "Netwerkspeicher",
+   "description": "",
+   "in_library": true,
+   "has_location": false,
+   "kind": "module",
+   "base_id": null,
+   "presets": {},
+   "sections": [
+    {
+     "id": "21e981c7eb2f4920a36dd1abea8bd5cf",
+     "type": "text_template",
+     "title": "Text-Template (nur im Template bearbeitbar)",
+     "help": "",
+     "show_title": false,
+     "config": {
+      "doc": {
+       "type": "doc",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "ine Synology NAS ist ein Network-Attached-Storage-System mit x86- oder ARM-SoC, das mehrere Festplatten oder SSDs per RAID oder SHR zu Volumes mit Btrfs- oder ext4-Dateisystem bündelt. Das Linux-basierte DSM stellt diese Speicher über SMB, NFS, iSCSI, WebDAV und SFTP bereit und bietet Snapshots, Replikation sowie Hyper Backup für Datensicherung. Zusätzlich laufen darauf Docker-Container (Container Manager), VMs (Virtual Machine Manager), Verzeichnisdienste wie LDAP und Active Directory sowie VPN-Server, die per Weboberfläche und Reverse Proxy verwaltet werden."
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "1a71a85e0a8b47b09995022c955e0dcc",
+     "type": "properties",
+     "title": "Eigenschaften",
+     "help": "",
+     "show_title": false,
+     "config": {
+      "props": [
+       {
+        "id": "2532c68a66ea414eb698e4f98eded157",
+        "name": "Hersteller",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": "Synology",
+        "hint": ""
+       },
+       {
+        "id": "2f72b7d24a1346589974c1311b6a85cd",
+        "name": "Modell",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "ed2cd07b6db0437a8758a7ecafcd909d",
+        "name": "Seriennummer",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "e83255ac53d14b9fa05505c60c7db756",
+        "name": "Hostname",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "3de19a6e756249bb86f700fc9ea91df2",
+        "name": "Management IP",
+        "type": "ip",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "fd864d0a82ad4d209f690f56cca324b1",
+     "type": "table",
+     "title": "Festplatten",
+     "help": "",
+     "show_title": false,
+     "config": {
+      "columns": [
+       {
+        "id": "e3f49be9bb084e05addf488b845ad339",
+        "name": "Slot / ID",
+        "type": "number",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "a8ffa4bf8e3b4822bd9d97cf633f0710",
+        "name": "Typ",
+        "type": "select",
+        "required": false,
+        "options": [
+         "HDD",
+         "SSD",
+         "NVME"
+        ],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "d27f2781289d4ecbb209a7d26d4178cc",
+        "name": "Kapazität",
+        "type": "number",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "dda5797294ba4c3698b00930654d335e",
+        "name": "Seriennummer",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       }
+      ],
+      "start_rows": []
+     }
+    },
+    {
+     "id": "3208da58035b4dc98b5abcba9309f3ed",
+     "type": "table",
+     "title": "Raid",
+     "help": "",
+     "show_title": false,
+     "config": {
+      "columns": [
+       {
+        "id": "9989e1454e114880827bc29fbaafab3b",
+        "name": "Name",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "2705097580ee4872a8eaacf8c70e293a",
+        "name": "Type",
+        "type": "select",
+        "required": false,
+        "options": [
+         "SHR (SynoHybridRaid)",
+         "Raid0",
+         "Raid1",
+         "Raid10",
+         "Raid5",
+         "Raid6"
+        ],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "f92ce57d2b464dc7a3a6b24a856d40ce",
+        "name": "Member",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": "Welche Festplatten sind Mitglieder des Raids?"
+       }
+      ],
+      "start_rows": []
+     }
+    }
+   ],
+   "children": [
+    {
+     "module_id": "be4d6a7c6b3e4d5c88e06d7872ef4d91",
+     "mode": "fixed"
+    },
+    {
+     "module_id": "4c45d2bff7f54db394e0fe7347d4af9a",
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "be4d6a7c6b3e4d5c88e06d7872ef4d91",
+   "name": "Storage",
+   "group": "",
+   "description": "",
+   "in_library": false,
+   "has_location": false,
+   "kind": "module",
+   "base_id": null,
+   "presets": {},
+   "sections": [],
+   "children": []
+  },
+  {
+   "id": "4c45d2bff7f54db394e0fe7347d4af9a",
+   "name": "Netzwerk",
+   "group": "",
+   "description": "",
+   "in_library": false,
+   "has_location": false,
+   "kind": "module",
+   "base_id": null,
+   "presets": {},
+   "sections": [
+    {
+     "id": "63173aaa52f64f319dd90f7c9e9f427d",
+     "type": "ports",
+     "title": "Ports / LAG",
+     "help": "",
+     "show_title": false,
+     "config": {
+      "columns": [
+       {
+        "id": "0012fdee26c94d7ab36e57dfaa21297b",
+        "name": "Beschreibung",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "8528fbc49b314d958a12df22fcc96145",
+        "name": "IP",
+        "type": "ip",
+        "required": true,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "46b290ca54ee48c08e60cae4458c2327",
+        "name": "Default Gateway",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "2341bf1ac2c5499b8a5619d8aee91f0b",
+        "name": "DNS Primär",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "2d16fbdf797446f9a7f6627ae39a0ce9",
+        "name": "DNS Sekundär",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       },
+       {
+        "id": "d9656feb7f8b4312b0f186f9c913967c",
+        "name": "MTU",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "default": null,
+        "hint": ""
+       }
+      ],
+      "start_rows": [
+       {
+        "id": "301a805db2a9427c8a3ab5c5f033ade0",
+        "cells": {
+         "port": "1"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "children": []
+  }
+ ],
+ "list_types": []
+}
