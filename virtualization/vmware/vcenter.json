@@ -1,0 +1,335 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "VMware vCenter Server",
+  "description": "vCenter-Server-Appliance mit Clustern, Hosts, SSO-Domäne, Sicherung und Lizenzen.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "virtualisierung",
+      "vmware"
+    ]
+  },
+  "selected": [
+    "dft-vmware-vcenter"
+  ],
+  "modules": [
+    {
+      "id": "dft-vmware-vcenter",
+      "name": "VMware vCenter Server",
+      "group": "Virtualisierung",
+      "description": "vCenter-Server-Appliance mit Clustern, Hosts, SSO-Domäne, Sicherung und Lizenzen.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": false,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-vmware-vcenter-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Edition / Variante",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. 8.0 U3"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "host",
+                "name": "Läuft auf Host",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Bereitstellungsgröße",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Tiny",
+                  "Small",
+                  "Medium",
+                  "Large"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-vcenter-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "sso_domain",
+                "name": "SSO-Domäne",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. vsphere.example.com"
+              },
+              {
+                "id": "sso_admin",
+                "name": "SSO-Administrator",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "root_vcsa",
+                "name": "root der Appliance",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vami_url",
+                "name": "VAMI-Adresse",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Port 5480"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-vcenter-cluster",
+          "type": "table",
+          "title": "Cluster",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "hosts",
+                "name": "Hosts",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ha",
+                "name": "vSphere HA",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "An",
+                  "Aus"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "drs",
+                "name": "DRS",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "Manuell",
+                  "Teilautomatisiert",
+                  "Vollautomatisiert"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-vcenter-backup",
+          "type": "properties",
+          "title": "Sicherung der Appliance",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "art",
+                "name": "Art",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Dateibasiert (VAMI)",
+                  "Image-Backup",
+                  "Keine"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ziel",
+                "name": "Ziel",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zeitplan",
+                "name": "Zeitplan",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-vcenter-lizenzen",
+          "type": "table",
+          "title": "Lizenzen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "produkt",
+                "name": "Produkt",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "menge",
+                "name": "Menge",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ablauf",
+                "name": "Gültig bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-vcenter-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-vmware-vcenter-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-vmware-vcenter-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

@@ -1,0 +1,496 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Proxmox VE Host",
+  "description": "Proxmox-VE-Host oder Cluster-Knoten mit Netzwerk, Speicher, VMs, Cluster und Sicherung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "virtualisierung",
+      "proxmox"
+    ]
+  },
+  "selected": [
+    "dft-proxmox-ve-host"
+  ],
+  "modules": [
+    {
+      "id": "dft-proxmox-ve-host",
+      "name": "Proxmox VE Host",
+      "group": "Virtualisierung",
+      "description": "Proxmox-VE-Host oder Cluster-Knoten mit Netzwerk, Speicher, VMs, Cluster und Sicherung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-proxmox-ve-host-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Edition / Variante",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. 8.3"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "hardware",
+                "name": "Hardware / Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "cluster",
+                "name": "Cluster-Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "subscription",
+                "name": "Subscription",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Keine",
+                  "Community",
+                  "Basic",
+                  "Standard",
+                  "Premium"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-ve-host-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-ve-host-netzwerk",
+          "type": "table",
+          "title": "Netzwerk (Bridges und Bonds)",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. vmbr0"
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Bridge",
+                  "Bond",
+                  "VLAN",
+                  "SDN"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ports",
+                "name": "Ports",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip",
+                "name": "IP-Adresse",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-ve-host-speicher",
+          "type": "table",
+          "title": "Speicher",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "LVM-Thin",
+                  "ZFS",
+                  "Ceph",
+                  "NFS",
+                  "SMB/CIFS",
+                  "Directory",
+                  "PBS"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Größe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inhalt",
+                "name": "Inhalt",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Images, Backups, ISO …"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-ve-host-vms",
+          "type": "table",
+          "title": "Virtuelle Maschinen und Container",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "vmid",
+                "name": "VM-ID",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "VM",
+                  "LXC"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "os",
+                "name": "Betriebssystem",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vcpu",
+                "name": "vCPU",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ram",
+                "name": "RAM (GB)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "autostart",
+                "name": "Autostart",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-ve-host-backup",
+          "type": "table",
+          "title": "Sicherungsjobs",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ziel",
+                "name": "Ziel",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "umfang",
+                "name": "Umfang",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zeitplan",
+                "name": "Zeitplan",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "modus",
+                "name": "Modus",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Snapshot",
+                  "Suspend",
+                  "Stop"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "aufbewahrung",
+                "name": "Aufbewahrung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-ve-host-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-proxmox-ve-host-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-proxmox-ve-host-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-proxmox-ve-host-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

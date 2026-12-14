@@ -1,0 +1,457 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "STARFACE Telefonanlage",
+  "description": "STARFACE-Telefonanlage mit SIP-Trunks, Nebenstellen, Gruppen, Öffnungszeiten und Lizenzen.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "telefonie",
+      "starface",
+      "voip"
+    ]
+  },
+  "selected": [
+    "dft-starface-phone-system"
+  ],
+  "modules": [
+    {
+      "id": "dft-starface-phone-system",
+      "name": "STARFACE Telefonanlage",
+      "group": "Telefonie",
+      "description": "STARFACE-Telefonanlage mit SIP-Trunks, Nebenstellen, Gruppen, Öffnungszeiten und Lizenzen.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-starface-phone-system-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Edition / Variante",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "Compact",
+                  "Rack",
+                  "VM-Edition",
+                  "Cloud",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. 9.0"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "backup",
+                "name": "Automatisches Backup",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-trunks",
+          "type": "table",
+          "title": "SIP-Trunks / Anschlüsse",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "provider",
+                "name": "Provider",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "rufnummernblock",
+                "name": "Rufnummernblock",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "registrar",
+                "name": "Registrar",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "sip_zugang",
+                "name": "SIP-Zugangsdaten",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "kanaele",
+                "name": "Kanäle",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "2",
+                  "4",
+                  "8",
+                  "10",
+                  "20",
+                  "30",
+                  "Andere"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-nebenstellen",
+          "type": "table",
+          "title": "Nebenstellen",
+          "help": "Funktionen statt Personennamen eintragen, z. B. Empfang",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "durchwahl",
+                "name": "Durchwahl",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bezeichnung",
+                "name": "Bezeichnung / Funktion",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "endgeraet",
+                "name": "Endgerät",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mac",
+                "name": "MAC-Adresse",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-gruppen",
+          "type": "table",
+          "title": "Gruppen und Warteschlangen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "nummer",
+                "name": "Nummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "strategie",
+                "name": "Verteilung",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Gleichzeitig",
+                  "Reihum",
+                  "Linear",
+                  "Längste Wartezeit"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mitglieder",
+                "name": "Mitglieder",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-zeiten",
+          "type": "table",
+          "title": "Öffnungszeiten und Ansagen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "regel",
+                "name": "Regel",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zeiten",
+                "name": "Zeiten",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ziel",
+                "name": "Ziel / Ansage",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-lizenzen",
+          "type": "table",
+          "title": "Lizenzen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "lizenz",
+                "name": "Lizenz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Benutzer-Lizenz",
+                  "UCC Premium",
+                  "Wartungsvertrag (Update-Lizenz)",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "menge",
+                "name": "Menge",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ablauf",
+                "name": "Gültig bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-starface-phone-system-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-starface-phone-system-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-starface-phone-system-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

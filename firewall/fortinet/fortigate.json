@@ -1,0 +1,635 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Fortinet FortiGate",
+  "description": "FortiGate-Firewall mit Schnittstellen, Internetanschlüssen, FortiGuard-Lizenzen, VPN, Portfreigaben und Abnahme.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "firewall",
+      "fortinet",
+      "vpn"
+    ]
+  },
+  "selected": [
+    "dft-fortinet-fortigate"
+  ],
+  "modules": [
+    {
+      "id": "dft-fortinet-fortigate",
+      "name": "Fortinet FortiGate",
+      "group": "Firewall",
+      "description": "FortiGate-Firewall mit Schnittstellen, Internetanschlüssen, FortiGuard-Lizenzen, VPN, Portfreigaben und Abnahme.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-fortinet-fortigate-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "FortiGate 40F",
+                  "FortiGate 60F",
+                  "FortiGate 70F",
+                  "FortiGate 80F",
+                  "FortiGate 90G",
+                  "FortiGate 100F",
+                  "FortiGate 120G",
+                  "FortiGate 200F",
+                  "FortiGate VM",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. FortiOS 7.4"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "ha",
+                "name": "HA-Modus",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Standalone",
+                  "Active-Passive",
+                  "Active-Active"
+                ],
+                "default": "Standalone",
+                "hint": ""
+              },
+              {
+                "id": "vdom",
+                "name": "VDOMs",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Leer, wenn nicht genutzt"
+              },
+              {
+                "id": "fortimanager",
+                "name": "Zentrale Verwaltung",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Keine",
+                  "FortiManager",
+                  "FortiGate Cloud"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-schnittstellen",
+          "type": "ports",
+          "title": "Schnittstellen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "zone",
+                "name": "Zone",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "LAN",
+                  "WAN",
+                  "DMZ",
+                  "WLAN",
+                  "Gast",
+                  "VPN",
+                  "Management"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip_netz",
+                "name": "IP / Netz",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "beschreibung",
+                "name": "Beschreibung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ],
+            "start_rows": [
+              {
+                "id": "r1",
+                "cells": {
+                  "port": "internal",
+                  "zone": "LAN"
+                }
+              },
+              {
+                "id": "r2",
+                "cells": {
+                  "port": "wan1",
+                  "zone": "WAN"
+                }
+              },
+              {
+                "id": "r3",
+                "cells": {
+                  "port": "wan2",
+                  "zone": "WAN"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-wan",
+          "type": "table",
+          "title": "Internetanschlüsse",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "provider",
+                "name": "Provider",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "art",
+                "name": "Anschlussart",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Glasfaser",
+                  "VDSL",
+                  "Kabel",
+                  "LTE/5G",
+                  "Standleitung"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip_typ",
+                "name": "IP-Adresse",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Fest",
+                  "Dynamisch"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "wan_ip",
+                "name": "Öffentliche IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bandbreite",
+                "name": "Bandbreite",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. 250/50 Mbit/s"
+              },
+              {
+                "id": "vertragsnr",
+                "name": "Vertragsnummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-lizenzen",
+          "type": "table",
+          "title": "Lizenzen und Abos",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "lizenz",
+                "name": "Lizenz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "UTP Bundle",
+                  "Enterprise Bundle",
+                  "ATP Bundle",
+                  "FortiCare",
+                  "FortiClient EMS",
+                  "FortiAnalyzer Cloud",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ablauf",
+                "name": "Gültig bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "lizenznr",
+                "name": "Lizenz-/Vertragsnummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-vpn",
+          "type": "table",
+          "title": "VPN-Verbindungen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "IPsec Site-to-Site",
+                  "SSL-VPN Remote",
+                  "IPsec Remote",
+                  "WireGuard"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gegenstelle",
+                "name": "Gegenstelle",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "netze",
+                "name": "Lokale / entfernte Netze",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "psk",
+                "name": "Schlüssel / Zertifikat",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-portfreigaben",
+          "type": "table",
+          "title": "Portfreigaben (NAT)",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "dienst",
+                "name": "Dienst",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "extern",
+                "name": "Extern Port",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ziel",
+                "name": "Ziel-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "intern",
+                "name": "Intern Port",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "protokoll",
+                "name": "Protokoll",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "TCP",
+                  "UDP",
+                  "TCP/UDP"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-backup",
+          "type": "properties",
+          "title": "Konfigurations-Backup",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "backup_art",
+                "name": "Backup-Art",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Automatisch lokal",
+                  "Automatisch per Mail/FTP",
+                  "Zentrales Management",
+                  "Manuell",
+                  "Kein Backup"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "backup_ziel",
+                "name": "Backup-Ziel",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "letzte_sicherung",
+                "name": "Letzte manuelle Sicherung",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-fortinet-fortigate-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-fortinet-fortigate-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-fortinet-fortigate-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

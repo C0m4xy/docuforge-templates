@@ -1,0 +1,519 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "AVM FRITZ!Box",
+  "description": "FRITZ!Box als Internet-Router mit Anschluss, Netz, Portfreigaben, VPN, Telefonie und WLAN.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "router",
+      "avm"
+    ]
+  },
+  "selected": [
+    "dft-avm-fritzbox"
+  ],
+  "modules": [
+    {
+      "id": "dft-avm-fritzbox",
+      "name": "AVM FRITZ!Box",
+      "group": "Router",
+      "description": "FRITZ!Box als Internet-Router mit Anschluss, Netz, Portfreigaben, VPN, Telefonie und WLAN.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-avm-fritzbox-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "7530 AX",
+                  "7590 AX",
+                  "7690",
+                  "6660 Cable",
+                  "6690 Cable",
+                  "5530 Fiber",
+                  "5590 Fiber",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. FRITZ!OS 8.0"
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Kennwort Oberfläche",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "fernzugang",
+                "name": "Fernzugang (MyFRITZ!)",
+                "type": "bool",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Adresse der Oberfläche",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. http://192.0.2.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-anschluss",
+          "type": "properties",
+          "title": "Internetanschluss",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "provider",
+                "name": "Provider",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "art",
+                "name": "Anschlussart",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Glasfaser",
+                  "VDSL",
+                  "Kabel",
+                  "LTE/5G"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bandbreite",
+                "name": "Bandbreite",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip_typ",
+                "name": "IP-Adresse",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Fest",
+                  "Dynamisch",
+                  "DS-Lite"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "provider_zugang",
+                "name": "Zugangsdaten Provider",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vertragsnr",
+                "name": "Vertragsnummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-netz",
+          "type": "properties",
+          "title": "Heimnetz",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "lan_ip",
+                "name": "IP-Adresse",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "netz",
+                "name": "Netz / Maske",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dhcp_bereich",
+                "name": "DHCP-Bereich",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dns",
+                "name": "DNS-Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-portfreigaben",
+          "type": "table",
+          "title": "Portfreigaben",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "geraet",
+                "name": "Gerät",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "extern",
+                "name": "Port extern",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "intern",
+                "name": "Port intern",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "protokoll",
+                "name": "Protokoll",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "TCP",
+                  "UDP",
+                  "TCP/UDP"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-vpn",
+          "type": "table",
+          "title": "VPN",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "WireGuard",
+                  "IPsec"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gegenstelle",
+                "name": "Gegenstelle / Benutzer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "schluessel",
+                "name": "Schlüssel",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-wlan",
+          "type": "table",
+          "title": "WLAN",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ssid",
+                "name": "SSID",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "band",
+                "name": "Frequenz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "2,4 GHz",
+                  "5 GHz",
+                  "6 GHz",
+                  "Alle"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "art",
+                "name": "Art",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Haupt-WLAN",
+                  "Gast-WLAN"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "schluessel",
+                "name": "WLAN-Schlüssel",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-telefonie",
+          "type": "table",
+          "title": "Telefonie",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "rufnummer_name",
+                "name": "Bezeichnung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "anbieter",
+                "name": "Anbieter",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "registrar",
+                "name": "Registrar",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "sip_zugang",
+                "name": "SIP-Zugangsdaten",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-avm-fritzbox-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-avm-fritzbox-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

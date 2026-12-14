@@ -1,0 +1,50 @@
+name: Template-Prüfung
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten installieren
+        run: pip install -r scripts/requirements.txt
+
+      - name: Nur Template-Dateien geändert?
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != github.repository_owner
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          andere=$(git diff --name-only "$BASE_SHA"..."$HEAD_SHA" | grep -vE '^[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.json$' || true)
+          if [ -n "$andere" ]; then
+            echo "::error::Einsendungen dürfen nur Template-Dateien (kategorie/hersteller/geraet.json) ändern. Bitte diese Dateien aus dem Pull Request nehmen:"
+            echo "$andere"
+            exit 1
+          fi
+
+      - name: Templates prüfen
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr_body.md"
+            python scripts/validate.py --pr-body "$RUNNER_TEMP/pr_body.md"
+          else
+            python scripts/validate.py
+          fi

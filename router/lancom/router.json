@@ -1,0 +1,535 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "LANCOM Router",
+  "description": "LANCOM-VPN-Router mit Anschlüssen, Netzen, VPN, Portfreigaben und LMC-Anbindung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "router",
+      "lancom",
+      "vpn"
+    ]
+  },
+  "selected": [
+    "dft-lancom-router"
+  ],
+  "modules": [
+    {
+      "id": "dft-lancom-router",
+      "name": "LANCOM Router",
+      "group": "Router",
+      "description": "LANCOM-VPN-Router mit Anschlüssen, Netzen, VPN, Portfreigaben und LMC-Anbindung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-lancom-router-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "1800EF",
+                  "1800VA",
+                  "1900EF",
+                  "1926VAG",
+                  "1936VA",
+                  "ISG-1000",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. LCOS 10.80"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "lmc",
+                "name": "In der LANCOM Management Cloud",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "lmc_projekt",
+                "name": "LMC-Projekt",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-router-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-router-schnittstellen",
+          "type": "ports",
+          "title": "Schnittstellen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "rolle",
+                "name": "Rolle",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "LAN",
+                  "WAN",
+                  "DMZ",
+                  "Management"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip_netz",
+                "name": "IP / Netz",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "beschreibung",
+                "name": "Beschreibung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ],
+            "start_rows": [
+              {
+                "id": "r1",
+                "cells": {
+                  "port": "ETH1",
+                  "rolle": "LAN"
+                }
+              },
+              {
+                "id": "r2",
+                "cells": {
+                  "port": "WAN",
+                  "rolle": "WAN"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-router-wan",
+          "type": "table",
+          "title": "Internetanschlüsse",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "provider",
+                "name": "Provider",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "art",
+                "name": "Anschlussart",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Glasfaser",
+                  "VDSL",
+                  "Kabel",
+                  "LTE/5G",
+                  "Standleitung"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "wan_ip",
+                "name": "Öffentliche IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bandbreite",
+                "name": "Bandbreite",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zugangsdaten",
+                "name": "Zugangsdaten Provider",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-router-netze",
+          "type": "table",
+          "title": "IP-Netze",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "netz",
+                "name": "Netz / Maske",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gateway",
+                "name": "Gateway",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "dhcp",
+                "name": "DHCP",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Server",
+                  "Relay",
+                  "Aus"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-router-vpn",
+          "type": "table",
+          "title": "VPN-Verbindungen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "IPsec Site-to-Site",
+                  "IPsec Advanced Client",
+                  "WireGuard"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gegenstelle",
+                "name": "Gegenstelle",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "netze",
+                "name": "Netze",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "psk",
+                "name": "Schlüssel",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-router-optionen",
+          "type": "table",
+          "title": "Software-Optionen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "option",
+                "name": "Option",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "VPN-25-Option",
+                  "Content Filter",
+                  "All-IP-Option",
+                  "Public Spot",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ablauf",
+                "name": "Gültig bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-router-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-lancom-router-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-lancom-router-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-lancom-router-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

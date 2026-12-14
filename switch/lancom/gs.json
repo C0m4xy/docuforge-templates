@@ -1,0 +1,430 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "LANCOM Switch (GS/XS)",
+  "description": "LANCOM-Switch der GS- oder XS-Serie mit Ports, VLANs, PoE, Stack und LMC-Anbindung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "switch",
+      "lancom"
+    ]
+  },
+  "selected": [
+    "dft-lancom-gs"
+  ],
+  "modules": [
+    {
+      "id": "dft-lancom-gs",
+      "name": "LANCOM Switch",
+      "group": "Switch",
+      "description": "LANCOM-Switch der GS- oder XS-Serie mit Ports, VLANs, PoE, Stack und LMC-Anbindung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-lancom-gs-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "GS-2310P",
+                  "GS-2326P",
+                  "GS-2352P",
+                  "GS-3126XP",
+                  "GS-3152XP",
+                  "GS-4530XP",
+                  "XS-4530YUP",
+                  "XS-5110F",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. LCOS SX 5.20"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "lmc",
+                "name": "In der LANCOM Management Cloud",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-gs-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-gs-ports",
+          "type": "ports",
+          "title": "Ports",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "modus",
+                "name": "Modus",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Access",
+                  "Trunk",
+                  "Hybrid",
+                  "Deaktiviert"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan_untagged",
+                "name": "VLAN untagged",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "vlans_tagged",
+                "name": "VLANs tagged",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "poe",
+                "name": "PoE",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "PoE",
+                  "PoE+",
+                  "PoE++"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "speed",
+                "name": "Geschwindigkeit",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "1 Gbit/s",
+                  "2,5 Gbit/s",
+                  "10 Gbit/s",
+                  "25 Gbit/s",
+                  "Auto"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "geraet",
+                "name": "Angeschlossenes Gerät",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-gs-vlans",
+          "type": "table",
+          "title": "VLANs auf dem Switch",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "ip",
+                "name": "Switch-IP im VLAN",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bemerkung",
+                "name": "Bemerkung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-gs-dienste",
+          "type": "properties",
+          "title": "Dienste",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "stp",
+                "name": "Spanning Tree",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "STP",
+                  "RSTP",
+                  "MSTP"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "stp_prio",
+                "name": "STP-Priorität",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ntp",
+                "name": "NTP-Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "syslog",
+                "name": "Syslog-Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "snmp",
+                "name": "SNMP",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "v2c",
+                  "v3"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "snmp_zugang",
+                "name": "SNMP-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "stack",
+                "name": "Stack / Verbund",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Mitglieder und Rolle, falls gestackt"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-gs-verkabelung",
+          "type": "cabling",
+          "title": "Verkabelung",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-lancom-gs-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-lancom-gs-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-lancom-gs-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

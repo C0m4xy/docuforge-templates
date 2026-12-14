@@ -1,0 +1,372 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Eaton USV (5P/5PX/9PX)",
+  "description": "Eaton-USV mit Netzwerkkarte, Batterien, angeschlossenen Geräten und Abschaltung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "usv",
+      "eaton"
+    ]
+  },
+  "selected": [
+    "dft-eaton-ups"
+  ],
+  "modules": [
+    {
+      "id": "dft-eaton-ups",
+      "name": "Eaton USV",
+      "group": "USV",
+      "description": "Eaton-USV mit Netzwerkkarte, Batterien, angeschlossenen Geräten und Abschaltung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-eaton-ups-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "5E",
+                  "5P 1150i",
+                  "5PX 1500i",
+                  "5PX 2200i",
+                  "5PX 3000i",
+                  "9PX 3000i",
+                  "9PX 6000i",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "leistung",
+                "name": "Leistung (VA)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bauform",
+                "name": "Bauform",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Tower",
+                  "Rack",
+                  "Rack/Tower"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-eaton-ups-zugang",
+          "type": "properties",
+          "title": "Netzwerkkarte und Zugang",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "karte",
+                "name": "Netzwerkkarte",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Keine",
+                  "Network-M2",
+                  "Network-M3",
+                  "Gigabit Network Card"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "snmp",
+                "name": "SNMP",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "v1",
+                  "v3"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Weboberfläche",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-eaton-ups-batterien",
+          "type": "table",
+          "title": "Batterien",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "typ",
+                "name": "Typ / Modul",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "eingebaut",
+                "name": "Eingebaut am",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "tausch_faellig",
+                "name": "Tausch fällig",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "laufzeit",
+                "name": "Laufzeit bei aktueller Last (Min.)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-eaton-ups-verbraucher",
+          "type": "table",
+          "title": "Angeschlossene Geräte",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ausgang",
+                "name": "Ausgang / Gruppe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "geraet",
+                "name": "Gerät",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "abschaltung",
+                "name": "Herunterfahren nach (Min.)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "signal",
+                "name": "Abschaltsignal über",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Netzwerk",
+                  "USB",
+                  "Seriell",
+                  "Keins"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-eaton-ups-test",
+          "type": "properties",
+          "title": "Tests und Wartung",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "letzter_test",
+                "name": "Letzter Selbsttest",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "wartungsvertrag",
+                "name": "Wartungsvertrag",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "software",
+                "name": "Abschalt-Software",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. PowerChute, IPM, NUT"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-eaton-ups-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-eaton-ups-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-eaton-ups-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

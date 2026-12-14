@@ -1,0 +1,661 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "QNAP NAS",
+  "description": "QNAP-NAS mit Datenträgern, Speicherpools, Freigaben, Datensicherung, Apps und USV-Anbindung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "nas",
+      "qnap",
+      "backup"
+    ]
+  },
+  "selected": [
+    "dft-qnap-turbo-nas"
+  ],
+  "modules": [
+    {
+      "id": "dft-qnap-turbo-nas",
+      "name": "QNAP NAS",
+      "group": "NAS",
+      "description": "QNAP-NAS mit Datenträgern, Speicherpools, Freigaben, Datensicherung, Apps und USV-Anbindung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-qnap-turbo-nas-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "TS-233",
+                  "TS-264",
+                  "TS-464",
+                  "TS-664",
+                  "TS-873A",
+                  "TVS-h874",
+                  "TS-h1290FX",
+                  "TS-1264U-RP",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. QTS 5.2 oder QuTS hero h5.2"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "myqnapcloud",
+                "name": "myQNAPcloud aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "cloud_konto",
+                "name": "Hersteller-Konto",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-netzwerk",
+          "type": "table",
+          "title": "Netzwerk",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "adapter",
+                "name": "Adapter",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip",
+                "name": "IP-Adresse",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "speed",
+                "name": "Geschwindigkeit",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "1 Gbit/s",
+                  "2,5 Gbit/s",
+                  "10 Gbit/s",
+                  "25 Gbit/s",
+                  "Auto"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bond",
+                "name": "Bonding",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Nein",
+                  "Active-Backup",
+                  "LACP"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-datentraeger",
+          "type": "table",
+          "title": "Datenträger",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "schacht",
+                "name": "Schacht",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Größe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "HDD",
+                  "SSD",
+                  "NVMe"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-volumes",
+          "type": "table",
+          "title": "Speicherpools und Volumes",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "raid",
+                "name": "RAID",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "RAID 1",
+                  "RAID 5",
+                  "RAID 6",
+                  "RAID 10",
+                  "RAID-TP",
+                  "Single"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "kapazitaet",
+                "name": "Kapazität",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dateisystem",
+                "name": "Dateisystem",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Btrfs",
+                  "ext4",
+                  "ZFS"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "verschluesselt",
+                "name": "Verschlüsselt",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "schluessel",
+                "name": "Wiederherstellungsschlüssel",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-freigaben",
+          "type": "table",
+          "title": "Freigaben",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "volume",
+                "name": "Volume",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "protokoll",
+                "name": "Protokoll",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "SMB",
+                  "NFS",
+                  "AFP",
+                  "iSCSI"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "berechtigt",
+                "name": "Berechtigte Gruppen",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "papierkorb",
+                "name": "Papierkorb",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "snapshots",
+                "name": "Snapshots",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-sicherung",
+          "type": "table",
+          "title": "Datensicherung",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "app",
+                "name": "Programm",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Hybrid Backup Sync",
+                  "Snapshot-Replikation",
+                  "Boxafe",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "quelle",
+                "name": "Quelle",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ziel",
+                "name": "Ziel",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zeitplan",
+                "name": "Zeitplan",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "aufbewahrung",
+                "name": "Aufbewahrung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-pakete",
+          "type": "table",
+          "title": "Installierte Pakete / Apps",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "version",
+                "name": "Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-ups",
+          "type": "properties",
+          "title": "USV-Anbindung",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "usv",
+                "name": "USV angeschlossen",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Nein",
+                  "USB",
+                  "Netzwerk (SNMP/NUT)"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "abschalten_nach",
+                "name": "Herunterfahren nach (Minuten)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-qnap-turbo-nas-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-qnap-turbo-nas-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-qnap-turbo-nas-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

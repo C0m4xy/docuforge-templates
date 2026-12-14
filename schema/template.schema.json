@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/C0m4xy/docuforge-templates/schema/template.schema.json",
+  "title": "Docuforge-Template (öffentliches Repo)",
+  "description": "Strenger als der Import von Docuforge: was Docuforge still kürzen oder verwerfen würde, ist hier ein Fehler.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "title", "description", "meta", "modules"],
+  "properties": {
+    "format": { "const": "docuforge-templates" },
+    "version": { "const": 1 },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120, "pattern": "\\S" },
+    "description": { "type": "string", "minLength": 10, "maxLength": 500, "pattern": "\\S" },
+    "exported_at": { "type": "number" },
+    "exported_by": { "type": "string", "maxLength": 100 },
+    "selected": { "type": "array", "items": { "$ref": "#/$defs/moduleId" }, "uniqueItems": true },
+    "list_types": {
+      "type": "array",
+      "maxItems": 0,
+      "description": "Eigene Listenarten sind im öffentlichen Repo nicht erlaubt. Bitte auf die eingebauten Listen standorte, vlans oder subnetze verweisen."
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "license", "template_version"],
+      "properties": {
+        "author": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$", "description": "GitHub-Benutzername" },
+        "license": { "const": "CC0-1.0" },
+        "template_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "tags": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 30 }
+        }
+      }
+    },
+    "modules": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/module" } }
+  },
+  "$defs": {
+    "moduleId": { "type": "string", "pattern": "^dft-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 48 },
+    "sectionId": { "type": "string", "pattern": "^dft-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
+    "fieldId": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+    "rowId": { "type": "string", "pattern": "^[a-z0-9_-]{1,40}$" },
+    "nonEmpty200": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+    "tiptapDoc": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "doc" }, "content": { "type": "array" } }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "sections"],
+      "properties": {
+        "id": { "$ref": "#/$defs/moduleId" },
+        "name": { "$ref": "#/$defs/nonEmpty200" },
+        "group": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "kind": { "enum": ["module", "chapter"] },
+        "in_library": { "type": "boolean" },
+        "has_location": { "type": "boolean" },
+        "base_id": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/moduleId" }] },
+        "presets": { "type": "object", "propertyNames": { "$ref": "#/$defs/sectionId" } },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["module_id"],
+            "properties": {
+              "module_id": { "$ref": "#/$defs/moduleId" },
+              "mode": { "enum": ["fixed", "multi"] }
+            }
+          }
+        },
+        "sections": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/section" } }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/sectionId" },
+        "type": {
+          "enum": ["text", "text_template", "table", "ports", "properties", "cabling", "image", "drawio", "code", "links", "attachments", "signature"]
+        },
+        "title": { "type": "string", "maxLength": 200 },
+        "help": { "type": "string", "maxLength": 1000 },
+        "show_title": { "type": "boolean" },
+        "config": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "text" } } },
+          "then": { "properties": { "config": {
+            "type": "object", "additionalProperties": false,
+            "properties": { "default": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/tiptapDoc" }] } }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "text_template" } } },
+          "then": { "properties": { "config": {
+            "type": "object", "additionalProperties": false,
+            "properties": { "doc": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/tiptapDoc" }] } }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "table" } } },
+          "then": { "required": ["config"], "properties": { "config": {
+            "type": "object", "additionalProperties": false, "required": ["columns"],
+            "properties": {
+              "columns": { "type": "array", "minItems": 1, "maxItems": 30, "items": { "$ref": "#/$defs/field" } },
+              "start_rows": { "$ref": "#/$defs/rows" }
+            }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ports" } } },
+          "then": { "properties": { "config": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "columns": {
+                "type": "array", "maxItems": 30,
+                "items": {
+                  "allOf": [
+                    { "$ref": "#/$defs/field" },
+                    { "not": { "properties": { "id": { "enum": ["port", "lag", "uplink"] } }, "required": ["id"] } }
+                  ]
+                }
+              },
+              "start_rows": { "$ref": "#/$defs/rows" }
+            }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "properties" } } },
+          "then": { "required": ["config"], "properties": { "config": {
+            "type": "object", "additionalProperties": false, "required": ["props"],
+            "properties": { "props": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/$defs/field" } } }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "cabling" } } },
+          "then": { "properties": { "config": {
+            "type": "object", "additionalProperties": false,
+            "properties": { "scope": { "enum": ["document", "customer"] }, "all_ports": { "type": "boolean" } }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "code" } } },
+          "then": { "properties": { "config": {
+            "type": "object", "additionalProperties": false,
+            "properties": { "language": { "type": "string", "maxLength": 40 }, "default": { "type": "string", "maxLength": 20000 } }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "signature" } } },
+          "then": { "required": ["config"], "properties": { "config": {
+            "type": "object", "additionalProperties": false, "required": ["signers"],
+            "properties": {
+              "signers": {
+                "type": "array", "minItems": 1, "maxItems": 4,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["id", "role"],
+                  "properties": {
+                    "id": { "$ref": "#/$defs/rowId" },
+                    "role": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S" },
+                    "name": { "const": "", "description": "Keine Personennamen im öffentlichen Repo." }
+                  }
+                }
+              },
+              "place_date": { "type": "boolean" }
+            }
+          } } }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["image", "drawio", "links", "attachments"] } } },
+          "then": { "properties": { "config": { "type": "object", "maxProperties": 0 } } }
+        }
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "cells"],
+        "properties": {
+          "id": { "$ref": "#/$defs/rowId" },
+          "cells": {
+            "type": "object",
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"], "maxLength": 200 }
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/fieldId" },
+        "name": { "$ref": "#/$defs/nonEmpty200" },
+        "type": { "enum": ["text", "number", "select", "bool", "ip", "date", "secret_ref", "ref"] },
+        "required": { "type": "boolean" },
+        "options": { "type": "array", "maxItems": 50, "uniqueItems": true, "items": { "$ref": "#/$defs/nonEmpty200" } },
+        "default": { "type": ["string", "number", "boolean", "null"], "maxLength": 200 },
+        "hint": { "type": "string", "maxLength": 300 },
+        "ref": {
+          "oneOf": [
+            {
+              "type": "object", "additionalProperties": false, "required": ["list_id"],
+              "properties": {
+                "list_id": { "enum": ["standorte", "vlans", "subnetze"] },
+                "display_field": { "type": "string", "maxLength": 64 }
+              }
+            },
+            {
+              "type": "object", "additionalProperties": false, "required": ["module_id", "section_id", "field_id"],
+              "properties": {
+                "module_id": { "$ref": "#/$defs/moduleId" },
+                "section_id": { "$ref": "#/$defs/sectionId" },
+                "field_id": { "$ref": "#/$defs/fieldId" },
+                "label_field_id": { "$ref": "#/$defs/fieldId" }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "select" } }, "required": ["type"] },
+          "then": { "required": ["options"], "properties": { "options": { "minItems": 1 } } },
+          "else": { "properties": { "options": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ref" } }, "required": ["type"] },
+          "then": { "required": ["ref"] },
+          "else": { "not": { "required": ["ref"] } }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["secret_ref", "ip"] } }, "required": ["type"] },
+          "then": { "properties": { "default": { "type": "null" } } }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "LANCOM Access Point",
+  "description": "LANCOM-Access-Point mit Funkeinstellungen, SSIDs, VLANs und Montageort.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "wlan",
+      "lancom"
+    ]
+  },
+  "selected": [
+    "dft-lancom-access-point"
+  ],
+  "modules": [
+    {
+      "id": "dft-lancom-access-point",
+      "name": "LANCOM Access Point",
+      "group": "WLAN",
+      "description": "LANCOM-Access-Point mit Funkeinstellungen, SSIDs, VLANs und Montageort.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-lancom-access-point-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "LW-500",
+                  "LW-600",
+                  "LX-6400",
+                  "LX-6500",
+                  "LX-7300",
+                  "LX-7500",
+                  "OW-602",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. LCOS 10.80"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "controller",
+                "name": "Verwaltung",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "LANCOM Management Cloud",
+                  "WLAN-Controller",
+                  "Einzeln"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "montage",
+                "name": "Montageort",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-access-point-funk",
+          "type": "properties",
+          "title": "Funk",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "kanal_24",
+                "name": "Kanal 2,4 GHz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Auto",
+                  "1",
+                  "6",
+                  "11"
+                ],
+                "default": "Auto",
+                "hint": ""
+              },
+              {
+                "id": "kanal_5",
+                "name": "Kanal 5 GHz",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Auto oder fester Kanal"
+              },
+              {
+                "id": "breite_5",
+                "name": "Kanalbreite 5 GHz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "20 MHz",
+                  "40 MHz",
+                  "80 MHz",
+                  "160 MHz"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "sendeleistung",
+                "name": "Sendeleistung",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Auto",
+                  "Hoch",
+                  "Mittel",
+                  "Niedrig"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "switchport",
+                "name": "Switch-Port / Uplink",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-access-point-ssids",
+          "type": "table",
+          "title": "SSIDs",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ssid",
+                "name": "SSID",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "sicherheit",
+                "name": "Sicherheit",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "WPA2-Personal",
+                  "WPA3-Personal",
+                  "WPA2/WPA3-Personal",
+                  "WPA2-Enterprise",
+                  "WPA3-Enterprise",
+                  "Offen mit Portal"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "band",
+                "name": "Frequenz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "2,4 GHz",
+                  "5 GHz",
+                  "6 GHz",
+                  "Alle"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "schluessel",
+                "name": "Schlüssel",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-lancom-access-point-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-lancom-access-point-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-lancom-access-point-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}
