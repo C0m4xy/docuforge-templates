@@ -5,7 +5,7 @@
 ## Neu oder Änderung?
 
 - [ ] Neues Template
-- [ ] Änderung an einem bestehenden Template (bitte `meta.version` erhöht)
+- [ ] Änderung an einem bestehenden Template (bitte `meta.template_version` erhöht)
 
 ## Bestätigung (Pflicht)
 
