@@ -1,0 +1,374 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "APC Smart-UPS",
+  "description": "APC-Smart-UPS mit Netzwerkkarte, Batterien, angeschlossenen Geräten und Abschaltung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "usv",
+      "apc",
+      "schneider-electric"
+    ]
+  },
+  "selected": [
+    "dft-apc-smart-ups"
+  ],
+  "modules": [
+    {
+      "id": "dft-apc-smart-ups",
+      "name": "APC Smart-UPS",
+      "group": "USV",
+      "description": "APC-Smart-UPS mit Netzwerkkarte, Batterien, angeschlossenen Geräten und Abschaltung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-apc-smart-ups-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "SMT750I",
+                  "SMT1500I",
+                  "SMT1500RMI2U",
+                  "SMT2200RMI2U",
+                  "SMT3000RMI2U",
+                  "SRT1000XLI",
+                  "SRT3000XLI",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "leistung",
+                "name": "Leistung (VA)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bauform",
+                "name": "Bauform",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Tower",
+                  "Rack",
+                  "Rack/Tower"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-apc-smart-ups-zugang",
+          "type": "properties",
+          "title": "Netzwerkkarte und Zugang",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "karte",
+                "name": "Netzwerkkarte",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Keine",
+                  "AP9640",
+                  "AP9641",
+                  "AP9631",
+                  "SmartConnect (Cloud)"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "snmp",
+                "name": "SNMP",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "v1",
+                  "v3"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Weboberfläche",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-apc-smart-ups-batterien",
+          "type": "table",
+          "title": "Batterien",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "typ",
+                "name": "Typ / Modul",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "eingebaut",
+                "name": "Eingebaut am",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "tausch_faellig",
+                "name": "Tausch fällig",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "laufzeit",
+                "name": "Laufzeit bei aktueller Last (Min.)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-apc-smart-ups-verbraucher",
+          "type": "table",
+          "title": "Angeschlossene Geräte",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ausgang",
+                "name": "Ausgang / Gruppe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "geraet",
+                "name": "Gerät",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "abschaltung",
+                "name": "Herunterfahren nach (Min.)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "signal",
+                "name": "Abschaltsignal über",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Netzwerk",
+                  "USB",
+                  "Seriell",
+                  "Keins"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-apc-smart-ups-test",
+          "type": "properties",
+          "title": "Tests und Wartung",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "letzter_test",
+                "name": "Letzter Selbsttest",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "wartungsvertrag",
+                "name": "Wartungsvertrag",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "software",
+                "name": "Abschalt-Software",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. PowerChute, IPM, NUT"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-apc-smart-ups-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-apc-smart-ups-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-apc-smart-ups-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

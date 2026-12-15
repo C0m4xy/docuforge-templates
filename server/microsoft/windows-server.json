@@ -1,0 +1,572 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Windows Server",
+  "description": "Windows-Server-Installation mit Rollen, Netzwerk, Datenträgern, Diensten, Updates und Datensicherung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "server",
+      "windows",
+      "microsoft"
+    ]
+  },
+  "selected": [
+    "dft-microsoft-windows-server"
+  ],
+  "modules": [
+    {
+      "id": "dft-microsoft-windows-server",
+      "name": "Windows Server",
+      "group": "Server",
+      "description": "Windows-Server-Installation mit Rollen, Netzwerk, Datenträgern, Diensten, Updates und Datensicherung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": false,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-microsoft-windows-server-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "version",
+                "name": "Version",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "Windows Server 2016",
+                  "Windows Server 2019",
+                  "Windows Server 2022",
+                  "Windows Server 2025"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "edition",
+                "name": "Edition",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Standard",
+                  "Datacenter",
+                  "Essentials"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "domaene",
+                "name": "Domäne / Arbeitsgruppe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "plattform",
+                "name": "Plattform",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Physisch",
+                  "Hyper-V",
+                  "VMware",
+                  "Proxmox",
+                  "Azure",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "host",
+                "name": "Läuft auf Host",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "cpu",
+                "name": "vCPU / CPU",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ram",
+                "name": "Arbeitsspeicher (GB)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "lokaler_admin",
+                "name": "Lokaler Administrator",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "laps",
+                "name": "Windows LAPS aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "rdp",
+                "name": "Remotedesktop",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "Nur intern",
+                  "Über Gateway"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-netzwerk",
+          "type": "table",
+          "title": "Netzwerk",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "adapter",
+                "name": "Adapter",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip",
+                "name": "IP-Adresse",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "maske",
+                "name": "Subnetzmaske",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gateway",
+                "name": "Gateway",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dns",
+                "name": "DNS-Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-datentraeger",
+          "type": "table",
+          "title": "Datenträger",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "laufwerk",
+                "name": "Laufwerk",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Größe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bezeichnung",
+                "name": "Bezeichnung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bitlocker",
+                "name": "BitLocker",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "recovery",
+                "name": "Wiederherstellungsschlüssel",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-rollen",
+          "type": "table",
+          "title": "Rollen und Features",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "rolle",
+                "name": "Rolle",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Active Directory",
+                  "DNS",
+                  "DHCP",
+                  "Dateiserver",
+                  "Druckserver",
+                  "Remotedesktopdienste",
+                  "IIS",
+                  "Hyper-V",
+                  "WSUS",
+                  "Zertifikatsdienste",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "details",
+                "name": "Details",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-software",
+          "type": "table",
+          "title": "Installierte Software / Dienste",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "version",
+                "name": "Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dienstkonto",
+                "name": "Dienstkonto",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-lizenzen",
+          "type": "table",
+          "title": "Lizenzen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "art",
+                "name": "Art",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Server-Lizenz",
+                  "User-CAL",
+                  "Device-CAL",
+                  "RDS-CAL",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "anzahl",
+                "name": "Anzahl",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vertrag",
+                "name": "Vertrag / Nachweis",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-betrieb",
+          "type": "properties",
+          "title": "Betrieb",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "updates",
+                "name": "Updates",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "WSUS",
+                  "Windows Update",
+                  "RMM",
+                  "Intune / Azure Update Manager",
+                  "Manuell"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "wartungsfenster",
+                "name": "Wartungsfenster",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "backup",
+                "name": "Datensicherung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Programm und Ziel"
+              },
+              {
+                "id": "monitoring",
+                "name": "Monitoring",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "virenschutz",
+                "name": "Virenschutz",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-microsoft-windows-server-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-microsoft-windows-server-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-microsoft-windows-server-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

@@ -1,0 +1,406 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Active Directory Domäne",
+  "description": "Active-Directory-Domäne mit Domänencontrollern, FSMO-Rollen, Standorten, Gruppenrichtlinien und Dienstkonten.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "active-directory",
+      "microsoft",
+      "windows"
+    ]
+  },
+  "selected": [
+    "dft-microsoft-active-directory"
+  ],
+  "modules": [
+    {
+      "id": "dft-microsoft-active-directory",
+      "name": "Active Directory",
+      "group": "Verzeichnisdienst",
+      "description": "Active-Directory-Domäne mit Domänencontrollern, FSMO-Rollen, Standorten, Gruppenrichtlinien und Dienstkonten.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": false,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-microsoft-active-directory-basis",
+          "type": "properties",
+          "title": "Domäne",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "domaene_dns",
+                "name": "Domänenname (DNS)",
+                "type": "text",
+                "required": true,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "domaene_netbios",
+                "name": "NetBIOS-Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "funktionsebene",
+                "name": "Funktionsebene",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "2012 R2",
+                  "2016",
+                  "2025"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "upn_suffixe",
+                "name": "UPN-Suffixe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "entra_sync",
+                "name": "Synchronisierung mit Entra ID",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Keine",
+                  "Entra Connect Sync",
+                  "Entra Cloud Sync"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "domain_admin",
+                "name": "Domänen-Administrator (Notfall)",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dsrm",
+                "name": "DSRM-Kennwort",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-dcs",
+          "type": "table",
+          "title": "Domänencontroller",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ip",
+                "name": "IP-Adresse",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "os",
+                "name": "Betriebssystem",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "2016",
+                  "2019",
+                  "2022",
+                  "2025"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gc",
+                "name": "Globaler Katalog",
+                "type": "bool",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "fsmo",
+                "name": "FSMO-Rollen",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-sites",
+          "type": "table",
+          "title": "AD-Standorte und Subnetze",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "site",
+                "name": "AD-Standort",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "subnetz",
+                "name": "Subnetz",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "subnetze",
+                  "display_field": "name"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-dns",
+          "type": "table",
+          "title": "DNS-Weiterleitungen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "zone",
+                "name": "Zone / Bedingung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ziel",
+                "name": "Ziel-Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-gpos",
+          "type": "table",
+          "title": "Gruppenrichtlinien",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "verknuepft",
+                "name": "Verknüpft mit",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-ous",
+          "type": "table",
+          "title": "OU-Struktur",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ou",
+                "name": "OU",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inhalt",
+                "name": "Inhalt",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gpos",
+                "name": "Richtlinien",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-dienstkonten",
+          "type": "table",
+          "title": "Dienstkonten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "konto",
+                "name": "Konto",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dienst",
+                "name": "Dienst / Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "kennwort",
+                "name": "Kennwort",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gmsa",
+                "name": "gMSA",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-microsoft-active-directory-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-microsoft-active-directory-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

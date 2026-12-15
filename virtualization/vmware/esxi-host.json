@@ -1,0 +1,456 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "VMware ESXi Host",
+  "description": "VMware-ESXi-Host mit Lizenz, Netzwerk (vSwitches), Datastores und virtuellen Maschinen.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "virtualisierung",
+      "vmware"
+    ]
+  },
+  "selected": [
+    "dft-vmware-esxi-host"
+  ],
+  "modules": [
+    {
+      "id": "dft-vmware-esxi-host",
+      "name": "VMware ESXi Host",
+      "group": "Virtualisierung",
+      "description": "VMware-ESXi-Host mit Lizenz, Netzwerk (vSwitches), Datastores und virtuellen Maschinen.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-vmware-esxi-host-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Edition / Variante",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. ESXi 8.0 U3"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "hardware",
+                "name": "Hardware / Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vcenter",
+                "name": "vCenter",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "cluster",
+                "name": "Cluster",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-esxi-host-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "lockdown",
+                "name": "Lockdown-Modus",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Aus",
+                  "Normal",
+                  "Strikt"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-esxi-host-lizenz",
+          "type": "properties",
+          "title": "Lizenz",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "lizenz",
+                "name": "Lizenz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "vSphere Foundation",
+                  "vSphere Standard",
+                  "vSphere Essentials Plus",
+                  "VCF",
+                  "Free / Evaluation",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "kerne",
+                "name": "Lizenzierte Kerne",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ablauf",
+                "name": "Gültig bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vertrag",
+                "name": "Vertragsnummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-esxi-host-vswitch",
+          "type": "table",
+          "title": "Virtuelle Switches und Portgruppen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "vswitch",
+                "name": "vSwitch",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "portgruppe",
+                "name": "Portgruppe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "uplinks",
+                "name": "Uplinks (vmnic)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zweck",
+                "name": "Zweck",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "VM-Netz",
+                  "Management",
+                  "vMotion",
+                  "Storage",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-esxi-host-datastores",
+          "type": "table",
+          "title": "Datastores",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "VMFS lokal",
+                  "VMFS SAN",
+                  "NFS",
+                  "vSAN"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Größe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-esxi-host-vms",
+          "type": "table",
+          "title": "Virtuelle Maschinen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "os",
+                "name": "Betriebssystem",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vcpu",
+                "name": "vCPU",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ram",
+                "name": "RAM (GB)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "autostart",
+                "name": "Autostart",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-vmware-esxi-host-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-vmware-esxi-host-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-vmware-esxi-host-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-vmware-esxi-host-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

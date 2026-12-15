@@ -1,0 +1,372 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Proxmox Backup Server",
+  "description": "Proxmox Backup Server mit Datastores, Sync-, Verify- und Prune-Jobs sowie Verschlüsselung.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "backup",
+      "proxmox"
+    ]
+  },
+  "selected": [
+    "dft-proxmox-backup-server"
+  ],
+  "modules": [
+    {
+      "id": "dft-proxmox-backup-server",
+      "name": "Proxmox Backup Server",
+      "group": "Datensicherung",
+      "description": "Proxmox Backup Server mit Datastores, Sync-, Verify- und Prune-Jobs sowie Verschlüsselung.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-proxmox-backup-server-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Edition / Variante",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. 3.3"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "plattform",
+                "name": "Plattform",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Physisch",
+                  "VM",
+                  "Auf PVE-Host"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-backup-server-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-backup-server-datastores",
+          "type": "table",
+          "title": "Datastores",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "pfad",
+                "name": "Pfad / Datenträger",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Größe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "prune",
+                "name": "Aufbewahrung (Prune)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gc",
+                "name": "Garbage Collection",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-backup-server-jobs",
+          "type": "table",
+          "title": "Jobs",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Verify",
+                  "Sync (Pull)",
+                  "Sync (Push)",
+                  "Tape"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "datastore",
+                "name": "Datastore",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "gegenstelle",
+                "name": "Gegenstelle",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zeitplan",
+                "name": "Zeitplan",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-backup-server-clients",
+          "type": "table",
+          "title": "Angebundene Hosts",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "host",
+                "name": "Host / Cluster",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "datastore",
+                "name": "Datastore",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "api_token",
+                "name": "API-Token",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-backup-server-verschluesselung",
+          "type": "properties",
+          "title": "Verschlüsselung",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "aktiv",
+                "name": "Client-Verschlüsselung",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "schluessel",
+                "name": "Verschlüsselungsschlüssel",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ablage",
+                "name": "Wo liegt die Kopie des Schlüssels?",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-proxmox-backup-server-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-proxmox-backup-server-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-proxmox-backup-server-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

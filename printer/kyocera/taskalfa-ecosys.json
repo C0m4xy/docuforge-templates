@@ -1,0 +1,407 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Kyocera TASKalfa / ECOSYS",
+  "description": "Kyocera-Multifunktionssystem mit Netzwerk, Scan-Zielen, Mailversand und Wartungsvertrag.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "drucker",
+      "kyocera",
+      "mfp"
+    ]
+  },
+  "selected": [
+    "dft-kyocera-taskalfa-ecosys"
+  ],
+  "modules": [
+    {
+      "id": "dft-kyocera-taskalfa-ecosys",
+      "name": "Kyocera TASKalfa / ECOSYS",
+      "group": "Drucker",
+      "description": "Kyocera-Multifunktionssystem mit Netzwerk, Scan-Zielen, Mailversand und Wartungsvertrag.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "ECOSYS MA4000cifx",
+                  "ECOSYS MA5500ifx",
+                  "ECOSYS M8130cidn",
+                  "TASKalfa 2554ci",
+                  "TASKalfa 3554ci",
+                  "TASKalfa 4054ci",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "zaehler",
+                "name": "Zählerstand bei Aufnahme",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "fleet",
+                "name": "In Kyocera Fleet Services",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Weboberfläche",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-netz",
+          "type": "properties",
+          "title": "Netzwerk und Druck",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "ip_vergabe",
+                "name": "IP-Vergabe",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Statisch",
+                  "DHCP-Reservierung",
+                  "DHCP"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "druckserver",
+                "name": "Druckserver / Warteschlange",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "treiber",
+                "name": "Treiber",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-scan",
+          "type": "table",
+          "title": "Scan-Ziele",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ziel",
+                "name": "Ziel",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "E-Mail",
+                  "SMB-Ordner",
+                  "FTP",
+                  "Cloud"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "pfad",
+                "name": "Pfad / Adresse",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "konto",
+                "name": "Konto",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-smtp",
+          "type": "properties",
+          "title": "E-Mail-Versand",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "smtp_server",
+                "name": "SMTP-Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "smtp_port",
+                "name": "Port",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "smtp_konto",
+                "name": "SMTP-Konto",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-vertrag",
+          "type": "properties",
+          "title": "Wartungs- und Mietvertrag",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "art",
+                "name": "Vertragsart",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Kauf",
+                  "Miete",
+                  "Leasing",
+                  "Klick-Vertrag"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "partner",
+                "name": "Vertragspartner",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vertragsnr",
+                "name": "Vertragsnummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "laufzeit_bis",
+                "name": "Laufzeit bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "toner",
+                "name": "Tonerlieferung",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Automatisch",
+                  "Manuell"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-kyocera-taskalfa-ecosys-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

@@ -1,0 +1,481 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Dell PowerEdge Server (Hardware)",
+  "description": "Dell-PowerEdge-Hardware mit iDRAC, Prozessoren, Arbeitsspeicher, RAID, Netzwerk und Garantie.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "server",
+      "dell",
+      "hardware"
+    ]
+  },
+  "selected": [
+    "dft-dell-poweredge"
+  ],
+  "modules": [
+    {
+      "id": "dft-dell-poweredge",
+      "name": "Dell PowerEdge Server",
+      "group": "Server",
+      "description": "Dell-PowerEdge-Hardware mit iDRAC, Prozessoren, Arbeitsspeicher, RAID, Netzwerk und Garantie.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": true,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-dell-poweredge-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "T160",
+                  "T360",
+                  "T560",
+                  "R260",
+                  "R360",
+                  "R660",
+                  "R760",
+                  "R660xs",
+                  "R760xs",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "BIOS-Version"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "service_tag",
+                "name": "Service Tag",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "express_code",
+                "name": "Express-Servicecode",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "bauform",
+                "name": "Bauform",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Tower",
+                  "Rack 1U",
+                  "Rack 2U"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "rack_he",
+                "name": "Rack / Höheneinheit",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "garantie_bis",
+                "name": "Garantie / Support bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "inbetriebnahme",
+                "name": "Inbetriebnahme",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-dell-poweredge-idrac",
+          "type": "properties",
+          "title": "iDRAC",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "idrac_ip",
+                "name": "iDRAC-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "idrac_zugang",
+                "name": "iDRAC-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "idrac_lizenz",
+                "name": "iDRAC-Lizenz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Basic",
+                  "Express",
+                  "Enterprise",
+                  "Datacenter"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "idrac_fw",
+                "name": "iDRAC-Firmware",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-dell-poweredge-hardware",
+          "type": "properties",
+          "title": "Hardware",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "cpu",
+                "name": "Prozessoren",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ram",
+                "name": "Arbeitsspeicher (GB)",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "raid_controller",
+                "name": "RAID-Controller",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "PERC H355",
+                  "PERC H755",
+                  "PERC H965i",
+                  "BOSS",
+                  "Kein",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "netzteile",
+                "name": "Netzteile",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "os",
+                "name": "Betriebssystem / Hypervisor",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-dell-poweredge-laufwerke",
+          "type": "table",
+          "title": "Laufwerke und virtuelle Disks",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "schacht",
+                "name": "Schacht",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "modell",
+                "name": "Modell",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Größe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "HDD",
+                  "SSD",
+                  "NVMe"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vdisk",
+                "name": "Virtuelle Disk",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "raid",
+                "name": "RAID",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "RAID 1",
+                  "RAID 5",
+                  "RAID 6",
+                  "RAID 10",
+                  "Hot Spare",
+                  "Non-RAID"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-dell-poweredge-netzwerk",
+          "type": "ports",
+          "title": "Netzwerkports",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "ip",
+                "name": "IP-Adresse",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vlan",
+                "name": "VLAN",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "vlans",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "speed",
+                "name": "Geschwindigkeit",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "1 Gbit/s",
+                  "2,5 Gbit/s",
+                  "10 Gbit/s",
+                  "25 Gbit/s",
+                  "Auto"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ziel",
+                "name": "Ziel (Switch/Port)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ],
+            "start_rows": [
+              {
+                "id": "r1",
+                "cells": {
+                  "port": "iDRAC"
+                }
+              },
+              {
+                "id": "r2",
+                "cells": {
+                  "port": "NIC1"
+                }
+              },
+              {
+                "id": "r3",
+                "cells": {
+                  "port": "NIC2"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-dell-poweredge-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-dell-poweredge-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-dell-poweredge-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-dell-poweredge-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

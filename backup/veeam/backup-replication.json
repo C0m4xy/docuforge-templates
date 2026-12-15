@@ -1,0 +1,447 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Veeam Backup & Replication",
+  "description": "Veeam-Backup-Server mit Repositories, Jobs, Kopien außer Haus, Verschlüsselung und Lizenz.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "backup",
+      "veeam"
+    ]
+  },
+  "selected": [
+    "dft-veeam-backup-replication"
+  ],
+  "modules": [
+    {
+      "id": "dft-veeam-backup-replication",
+      "name": "Veeam Backup & Replication",
+      "group": "Datensicherung",
+      "description": "Veeam-Backup-Server mit Repositories, Jobs, Kopien außer Haus, Verschlüsselung und Lizenz.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": false,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-veeam-backup-replication-basis",
+          "type": "properties",
+          "title": "Basisdaten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "modell",
+                "name": "Edition / Variante",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "seriennr",
+                "name": "Seriennummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "firmware",
+                "name": "Firmware-Version",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. 12.3"
+              },
+              {
+                "id": "hostname",
+                "name": "Hostname",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "mgmt_ip",
+                "name": "Management-IP",
+                "type": "ip",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standort",
+                "name": "Standort",
+                "type": "ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "",
+                "ref": {
+                  "list_id": "standorte",
+                  "display_field": "name"
+                }
+              },
+              {
+                "id": "server",
+                "name": "Backup-Server",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "db",
+                "name": "Konfigurationsdatenbank",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "PostgreSQL",
+                  "SQL Server"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-veeam-backup-replication-zugang",
+          "type": "properties",
+          "title": "Zugänge",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "admin_zugang",
+                "name": "Admin-Zugang",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Verweis auf den Eintrag im Passwortbereich"
+              },
+              {
+                "id": "mgmt_url",
+                "name": "Verwaltungsoberfläche (URL)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "z. B. https://192.0.2.1:4444"
+              },
+              {
+                "id": "mfa",
+                "name": "Zwei-Faktor-Anmeldung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein",
+                  "Nicht verfügbar"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-veeam-backup-replication-lizenz",
+          "type": "properties",
+          "title": "Lizenz",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "edition",
+                "name": "Edition",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Community",
+                  "Foundation",
+                  "Advanced",
+                  "Premium",
+                  "Essentials"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "instanzen",
+                "name": "Instanzen",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ablauf",
+                "name": "Gültig bis",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vertrag",
+                "name": "Vertragsnummer",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-veeam-backup-replication-repos",
+          "type": "table",
+          "title": "Repositories",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Windows (ReFS)",
+                  "Linux gehärtet",
+                  "NAS (SMB)",
+                  "Objektspeicher",
+                  "Tape",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "groesse",
+                "name": "Größe",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "unveraenderlich",
+                "name": "Unveränderbar (Immutable)",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-veeam-backup-replication-jobs",
+          "type": "table",
+          "title": "Jobs",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "typ",
+                "name": "Typ",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "VM-Backup",
+                  "Agent-Backup",
+                  "Backup-Kopie",
+                  "M365-Backup",
+                  "File-Backup",
+                  "Replikation"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "quelle",
+                "name": "Quelle",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "repo",
+                "name": "Ziel-Repository",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "zeitplan",
+                "name": "Zeitplan",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "aufbewahrung",
+                "name": "Aufbewahrung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-veeam-backup-replication-verschluesselung",
+          "type": "properties",
+          "title": "Verschlüsselung und Notfall",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "aktiv",
+                "name": "Verschlüsselung aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "kennwort",
+                "name": "Verschlüsselungskennwort",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "config_backup",
+                "name": "Konfigurationssicherung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Ziel und ob verschlüsselt"
+              },
+              {
+                "id": "restore_test",
+                "name": "Letzter Wiederherstellungstest",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-veeam-backup-replication-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-veeam-backup-replication-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-veeam-backup-replication-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-veeam-backup-replication-abnahme",
+          "type": "signature",
+          "title": "Abnahme",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "signers": [
+              {
+                "id": "s1",
+                "role": "Auftraggeber",
+                "name": ""
+              },
+              {
+                "id": "s2",
+                "role": "Auftragnehmer",
+                "name": ""
+              }
+            ],
+            "place_date": true
+          }
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}

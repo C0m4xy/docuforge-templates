@@ -1,0 +1,413 @@
+{
+  "format": "docuforge-templates",
+  "version": 1,
+  "title": "Microsoft 365 Tenant",
+  "description": "Microsoft-365-Mandant mit Domänen, Lizenzen, Administratoren, Sicherheitseinstellungen und Backup.",
+  "meta": {
+    "author": "C0m4xy",
+    "license": "CC0-1.0",
+    "template_version": "1.0.0",
+    "tags": [
+      "cloud",
+      "microsoft",
+      "m365"
+    ]
+  },
+  "selected": [
+    "dft-microsoft-m365-tenant"
+  ],
+  "modules": [
+    {
+      "id": "dft-microsoft-m365-tenant",
+      "name": "Microsoft 365 Tenant",
+      "group": "Cloud",
+      "description": "Microsoft-365-Mandant mit Domänen, Lizenzen, Administratoren, Sicherheitseinstellungen und Backup.",
+      "kind": "module",
+      "in_library": true,
+      "has_location": false,
+      "base_id": null,
+      "presets": {},
+      "children": [],
+      "sections": [
+        {
+          "id": "dft-microsoft-m365-tenant-basis",
+          "type": "properties",
+          "title": "Mandant",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "tenant_name",
+                "name": "Mandantenname (onmicrosoft)",
+                "type": "text",
+                "required": true,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "tenant_id",
+                "name": "Mandanten-ID",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "region",
+                "name": "Datenregion",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Deutschland",
+                  "EU",
+                  "Andere"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "vertrag",
+                "name": "Bezugsweg",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "CSP (Partner)",
+                  "Direkt bei Microsoft",
+                  "EA/MCA"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "partner",
+                "name": "Partner / Händler",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "break_glass",
+                "name": "Notfall-Admin (Break Glass)",
+                "type": "secret_ref",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-domaenen",
+          "type": "table",
+          "title": "Domänen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "domain",
+                "name": "Domain",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "standard",
+                "name": "Standard",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dns_hoster",
+                "name": "DNS-Hoster",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dkim",
+                "name": "DKIM",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "dmarc",
+                "name": "DMARC",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "none",
+                  "quarantine",
+                  "reject",
+                  "Fehlt"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-lizenzen",
+          "type": "table",
+          "title": "Lizenzen",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "lizenz",
+                "name": "Lizenz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Business Basic",
+                  "Business Standard",
+                  "Business Premium",
+                  "E3",
+                  "E5",
+                  "Exchange Online Plan 1",
+                  "Entra ID P1",
+                  "Entra ID P2",
+                  "Teams Phone",
+                  "Anderes"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "anzahl",
+                "name": "Anzahl",
+                "type": "number",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "verlaengerung",
+                "name": "Verlängerung",
+                "type": "date",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "laufzeit",
+                "name": "Laufzeit",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Monatlich",
+                  "Jährlich",
+                  "3 Jahre"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-admins",
+          "type": "table",
+          "title": "Administratoren",
+          "help": "Keine Personennamen, nur Funktionskonten oder Rollen",
+          "show_title": true,
+          "config": {
+            "columns": [
+              {
+                "id": "rolle",
+                "name": "Rolle",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "konto",
+                "name": "Konto (Funktion)",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "pim",
+                "name": "PIM",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-sicherheit",
+          "type": "properties",
+          "title": "Sicherheit",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "mfa",
+                "name": "MFA",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Sicherheitsstandards",
+                  "Bedingter Zugriff",
+                  "Pro Benutzer",
+                  "Keine"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "ca_regeln",
+                "name": "Regeln für bedingten Zugriff",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "intune",
+                "name": "Intune im Einsatz",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "defender",
+                "name": "Defender for Business / Endpoint",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "audit",
+                "name": "Überwachungsprotokoll aktiv",
+                "type": "select",
+                "required": false,
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-backup",
+          "type": "properties",
+          "title": "Datensicherung",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "props": [
+              {
+                "id": "backup_produkt",
+                "name": "Backup-Produkt",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              },
+              {
+                "id": "umfang",
+                "name": "Umfang",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": "Exchange, OneDrive, SharePoint, Teams"
+              },
+              {
+                "id": "aufbewahrung",
+                "name": "Aufbewahrung",
+                "type": "text",
+                "required": false,
+                "options": [],
+                "default": null,
+                "hint": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-notizen",
+          "type": "text",
+          "title": "Notizen und Besonderheiten",
+          "help": "",
+          "show_title": true,
+          "config": {
+            "default": null
+          }
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-links",
+          "type": "links",
+          "title": "Links",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        },
+        {
+          "id": "dft-microsoft-m365-tenant-anhaenge",
+          "type": "attachments",
+          "title": "Anhänge",
+          "help": "",
+          "show_title": true,
+          "config": {}
+        }
+      ]
+    }
+  ],
+  "list_types": []
+}
